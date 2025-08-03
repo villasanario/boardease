@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>360° Virtual Tour</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    #pano {
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+    .hotspot {
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: sans-serif;
+      white-space: nowrap;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+    .hotspot:hover {
+      background: rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div id="pano"></div>
+
+  <!-- Load Marzipano library -->
+  <script src="marzipano.js"></script>
+  <script>
+    const viewer = new Marzipano.Viewer(document.getElementById('pano'));
+
+    // Define scenes
+    const scenes = {
+      room1: {
+        image: "as.jpg",
+        hotspots: [
+          {
+            yaw: 1.0, // adjust direction
+            pitch: 0.1,
+            text: "Go to Room 2",
+            target: "room2"
+          }
+        ]
+      }
+    };
+
+    let currentScene;
+
+    function switchScene(name) {
+      const sceneData = scenes[name];
+
+      const source = Marzipano.ImageUrlSource.fromString(sceneData.image);
+      const geometry = new Marzipano.EquirectGeometry([{ width: 4000 }]);
+      const limiter = Marzipano.RectilinearView.limit.traditional(1024, 100*Math.PI/180);
+      const view = new Marzipano.RectilinearView(null, limiter);
+      const scene = viewer.createScene({ source, geometry, view, pinFirstLevel: true });
+
+      // Clear previous hotspots
+      if (currentScene) {
+        currentScene.hotspotContainer().destroy();
+      }
+
+      // Add hotspots
+      sceneData.hotspots.forEach(h => {
+        const hotspotEl = document.createElement("div");
+        hotspotEl.className = "hotspot";
+        hotspotEl.innerText = h.text;
+        hotspotEl.onclick = () => switchScene(h.target);
+        scene.hotspotContainer().createHotspot(hotspotEl, { yaw: h.yaw, pitch: h.pitch });
+      });
+
+      scene.switchTo();
+      currentScene = scene;
+    }
+
+    switchScene("room1");
+  </script>
+</body>
+</html>

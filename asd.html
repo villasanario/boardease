@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>360 Viewer</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background-color: #000;
+    }
+    #pano {
+      width: 100%;
+      height: 100%;
+    }
+    #info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.8);
+      padding: 10px;
+      border-radius: 6px;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<div id="pano"></div>
+<div id="info">Click and drag to look around</div>
+
+<!-- Load Marzipano -->
+<script src="marzipano.js"></script>
+
+<script>
+  // Create viewer
+  var viewer = new Marzipano.Viewer(document.getElementById('pano'));
+
+  // Define your source
+  var source = Marzipano.ImageUrlSource.fromString(
+    "https://www.marzipano.net/media/equirect.jpg"
+  );
+
+  // Geometry
+  var geometry = new Marzipano.EquirectGeometry([{ width: 4000 }]);
+
+  // View
+  var limiter = Marzipano.RectilinearView.limit.traditional(1024, 100*Math.PI/180);
+  var view = new Marzipano.RectilinearView(null, limiter);
+
+  // Scene
+  var scene = viewer.createScene({
+    source: source,
+    geometry: geometry,
+    view: view,
+    pinFirstLevel: true
+  });
+
+  // Display the scene
+  scene.switchTo();
+</script>
+
+</body>
+</html>

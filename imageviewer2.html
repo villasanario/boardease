@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Viewer with Navigation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #f4f4f4;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .gallery img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gallery img:active {
+      transform: scale(0.97);
+    }
+
+    .viewer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      flex-direction: column;
+    }
+
+    .viewer img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .viewer.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 32px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 48px;
+      color: white;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .prev-btn {
+      left: 10px;
+    }
+
+    .next-btn {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gallery">
+    <img src="image.png" alt="Image 1">
+    <img src="trans.png" alt="Image 2">
+    <img src="gtasa.jpg" alt="Image 3">
+  </div>
+
+  <div class="viewer" id="imageViewer">
+    <span class="close-btn" onclick="closeViewer()">×</span>
+    <button class="nav-btn prev-btn" onclick="showPrev()">‹</button>
+    <img id="viewerImg" src="" alt="Full View">
+    <button class="nav-btn next-btn" onclick="showNext()">›</button>
+  </div>
+
+  <script>
+    const viewer = document.getElementById('imageViewer');
+    const viewerImg = document.getElementById('viewerImg');
+    const thumbnails = Array.from(document.querySelectorAll('.gallery img'));
+    let currentIndex = 0;
+
+    function openViewer(index) {
+      currentIndex = index;
+      viewerImg.src = thumbnails[currentIndex].src;
+      viewer.classList.add('active');
+    }
+
+    function closeViewer() {
+      viewer.classList.remove('active');
+      viewerImg.src = '';
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + thumbnails.length) % thumbnails.length;
+      viewerImg.src = thumbnails[currentIndex].src;
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % thumbnails.length;
+      viewerImg.src = thumbnails[currentIndex].src;
+    }
+
+    // Tap image to open viewer
+    thumbnails.forEach((img, index) => {
+      img.addEventListener('click', () => openViewer(index));
+    });
+
+    // Tap background to close
+    viewer.addEventListener('click', (e) => {
+      if (e.target === viewer) closeViewer();
+    });
+
+    // Swipe detection for phones
+    let startX = 0;
+    viewer.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    });
+
+    viewer.addEventListener('touchend', e => {
+      const endX = e.changedTouches[0].clientX;
+      const diff = startX - endX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) {
+          showNext(); // swipe left
+        } else {
+          showPrev(); // swipe right
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

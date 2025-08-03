@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Location with Custom Marker</title>
+  <style>
+    #map { height: 50vh; width: 100%; }
+  </style>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0e_-EFJUTHB8OZcPC_xvzktLGsnMPA5g&callback=initMap"
+          async defer></script>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    let map, marker;
+    function initMap() {
+      map = new google.maps.Map(document.getElementById('map'), { zoom: 17 });
+      marker = new google.maps.Marker({
+        map,
+        icon: {
+          url: 'blue_circle.png',                          // path to your PNG
+          scaledSize: new google.maps.Size(100, 70)     // adjust size as needed
+        }
+      });
+      navigator.geolocation.watchPosition(
+        ({ coords }) => {
+          const pos = { lat: coords.latitude, lng: coords.longitude };
+          marker.setPosition(pos);
+          map.setCenter(pos);                          // centers map on first fix and thereafter
+        },
+        ({ message }) => alert('Geolocation error: ' + message),
+        { enableHighAccuracy: true }
+      );
+    }
+  </script>
+</body>
+</html>

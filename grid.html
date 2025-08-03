@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="items">
+        <div class="item item1"></div>
+        <div class="item item2"></div>
+        <div class="item item3"></div>
+        <div class="item item4"></div>
+        <div class="item item5"></div>
+        
+        
+    </div>
+</body>
+</html>
+
+<style>
+    .items{
+        display: grid;
+        grid-template-columns: 100px 100px 100px 100px 100px 100px 100px;
+        grid-template-rows: 100px 100px 100px 100px 100px  ;
+        width: 500px;
+        border: solid 1px gray;
+        margin:auto;
+        column-gap: 10px;
+        
+    }
+
+    .item{
+        background-color: brown;
+        
+        
+        border: solid 1px black;
+    }
+
+    .item1{
+        grid-row-start: 1;
+        grid-row-end: 7;
+        grid-column-start: 1;
+        grid-column-end: 4;
+    }
+</style>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reverse Responsive Cards</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <div class="card"><h3>Card 1</h3><p>4 or more per row on desktop</p></div>
+    <div class="card"><h3>Card 2</h3><p>3 per row on tablets</p></div>
+    <div class="card"><h3>Card 3</h3><p>2 per row on phones</p></div>
+    <div class="card"><h3>Card 4</h3><p>1 if screen is very narrow</p></div>
+    <div class="card"><h3>Card 5</h3><p>Auto-wraps cleanly</p></div>
+    <div class="card"><h3>Card 6</h3><p>Just keep adding cards</p></div>
+  </div>
+
+</body>
+</html>
