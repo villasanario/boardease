@@ -1,20 +1,12 @@
 <?php 
 
-include("../assets/web_header.php");
+include("../includes/web_header.php");
 include("../includes/functions.php");
 
 ?>
 
 <?php
 
-$host = 'localhost';
-$user = 'root';
-$pass = '';
-$db = 'boarding_house_finder';
-$conns = new mysqli($host, $user, $pass, $db);
-if ($conns->connect_error) {
-    die('Connection failed: ' . $conns->connect_error);
-}
 
 $filters = $_GET; // or sanitize if needed
 $data = fetch_filtered_boarding_houses($conns, $filters);
@@ -69,6 +61,13 @@ $markers = $data['markers'];
   <!-- Filter Form -->
   <form method="GET" id="myForm">
     <h3>Filters</h3>
+
+    <strong>Room Availability</strong><br>
+    <label>
+        <input type="checkbox" name="room_available" <?= isset($_GET['room_available']) ? 'checked' : '' ?>>
+        Rooms Available
+    </label>
+    <br><br>
 
     <strong>Amenities</strong><br>
     <label><input type="checkbox" name="wifi" <?= isset($_GET['wifi']) ? 'checked' : '' ?>> WiFi</label><br>
@@ -643,9 +642,11 @@ dialog::backdrop {
 
 <!-- ambot nga amo ni -->
 <!-- amo ni sa akon api key kiung wala ni wala tupa tanan nga mapa okay -->
-<script async defer
-  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0e_-EFJUTHB8OZcPC_xvzktLGsnMPA5g&callback=initMap">
-</script>
+<?php
+
+include("../assets/js/map_api.js");
+
+?>
 <!-- ambot nga amo ni -->
 
 <script>

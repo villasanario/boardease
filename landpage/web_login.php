@@ -1,6 +1,19 @@
 <?php 
 
-include("../assets/web_header.php");
+include("../includes/web_header.php");
+
+
+
+
+if (isset($_SESSION['user_id'])) {
+    // If referer exists, go back to it; otherwise go to default
+    $redirect = $_SERVER['HTTP_REFERER'] ?? 'web_home.php';
+
+    echo "<script>window.location.href = '$redirect';</script>";
+    exit();
+}
+
+
 
 
 ?>

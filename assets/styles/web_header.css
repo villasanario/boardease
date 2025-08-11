@@ -1,0 +1,167 @@
+
+*{
+          
+            font-family: 'Roboto', sans-serif;
+        }
+        .landpage_header{
+            display:flex;
+            align-items:center;
+            padding:10px;
+            gap:40px;
+            justify-content:center;
+            margin: 0;
+
+        }
+
+        
+        .landpage_header img{
+            height:100px;
+            margin: 0;
+        }
+
+        .landpage_navs{
+            background-color:green;
+            padding:15px;
+            margin: 0;
+            
+           
+            
+            
+            
+        }
+
+        .landpage_navs ul{
+            display:flex;
+            list-style:none;
+           margin: 0;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .landpage_navs ul li a{
+            text-decoration:none;
+            color:white;
+            margin-right:20px;
+            font-size:20px;
+           
+        }
+
+        @media only screen and (max-width: 700px) {
+            .landpage_header h1{
+                font-size:25px;
+            }
+            .landpage_header img{
+                height:80px;
+            }
+            .landpage_header{
+                gap:20px;
+            }
+        }
+
+        @media only screen and (max-width: 600px) {
+            .landpage_header h1{
+                font-size:20px;
+            }
+            .landpage_header img{
+                height:70px;
+            }
+        }
+
+        
+
+
+        @media only screen and (max-width: 450px) {
+            .landpage_header h1{
+                font-size:15px;
+            }
+            .landpage_header img{
+                height:50px;
+            }
+            .landpage_navs{
+                padding:10px;
+            }
+            .landpage_navs ul li a{
+                font-size:14px;
+            }
+        }
+
+        @media only screen and (max-width: 380px) {
+            .landpage_header h1{
+                font-size:12px;
+            }
+            .landpage_header img{
+                height:42px;
+            }
+            .landpage_navs{
+                padding:5px;
+            }
+            .landpage_navs ul li a{
+                font-size:12px;
+            }
+        }
+
+.user-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+  
+
+  
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+.user-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.username {
+  font-weight: 500;
+  font-size: 14px;
+  color: white;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 10px 0;
+  display: none;
+  flex-direction: column;
+  min-width: 150px;
+  z-index: 1000;
+}
+.user-dropdown a {
+  padding: 8px 16px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  display: block;
+}
+
+dialog#logoutConfirm {
+    border: none;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    font-family: sans-serif;
+  }
+
+  dialog#logoutConfirm button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  dialog#logoutConfirm button[value="cancel"] {
+    background: #ddd;
+  }

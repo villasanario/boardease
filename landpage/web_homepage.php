@@ -1,6 +1,6 @@
 <?php 
 
-include("../assets/web_header.php");
+include("../includes/web_header.php");
 
 ?>
 

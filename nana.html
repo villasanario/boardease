@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aguisan to CHMSU &amp; Binalbagan Ceres Terminal</title>
+  <style>
+    #map {
+      height: 500px;
+      width: 100%;
+    }
+    #output {
+      margin-top: 10px;
+      font-size: 16px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Distance from Aguisan to CHMSU and Binalbagan Ceres Terminal</h2>
+
+<div id="map"></div>
+<div id="output"></div>
+
+<script>
+  let map;
+  let directionsService;
+  let markers = [];
+
+  function initMap() {
+    // Aguisan coordinates (origin)
+    const aguisan = { lat: 10.1603, lng: 122.8615 };
+    const chmsu = { lat: 10.174062, lng: 122.856091 };
+    const binalbaganTerminal = { lat: 10.194668, lng: 122.863132 };
+
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: aguisan,
+      zoom: 13,
+    });
+
+    directionsService = new google.maps.DirectionsService();
+
+    // Show both routes immediately
+    calculateRoute(aguisan, chmsu, "Aguisan", "CHMSU", "A", "B");
+    calculateRoute(aguisan, binalbaganTerminal, "Aguisan", "Binalbagan Ceres Terminal", "A", "C");
+  }
+
+  function clearMarkers() {
+    for (let m of markers) {
+      m.setMap(null);
+    }
+    markers = [];
+  }
+
+  function calculateRoute(origin, destination, originName, destName, originLabel, destLabel) {
+    const request = {
+      origin: origin,
+      destination: destination,
+      travelMode: google.maps.TravelMode.WALKING,
+    };
+
+    directionsService.route(request, (result, status) => {
+      if (status === "OK") {
+        const leg = result.routes[0].legs[0];
+        const distance = leg.distance.text;
+        const duration = leg.duration.text;
+
+        // Append output for each destination
+        document.getElementById("output").innerHTML +=
+          `<strong>From:</strong> ${originName} (${originLabel})\n` +
+          `<strong>To:</strong> ${destName} (${destLabel})\n` +
+          `<strong>Distance:</strong> ${distance}\n` +
+          `<strong>Estimated Travel Time:</strong> ${duration}\n\n`;
+
+        // Place markers (avoid duplicate origin marker by checking existing)
+        const existingOrigin = markers.find(m => m.getTitle() === originName);
+        if (!existingOrigin) {
+          const startMarker = new google.maps.Marker({
+            position: leg.start_location,
+            map: map,
+            label: originLabel,
+            title: originName,
+          });
+          markers.push(startMarker);
+        }
+        const endMarker = new google.maps.Marker({
+          position: leg.end_location,
+          map: map,
+          label: destLabel,
+          title: destName,
+        });
+        markers.push(endMarker);
+
+        // Expand overall bounds to include this leg
+        if (!window.combinedBounds) {
+          window.combinedBounds = new google.maps.LatLngBounds();
+        }
+        window.combinedBounds.extend(leg.start_location);
+        window.combinedBounds.extend(leg.end_location);
+        map.fitBounds(window.combinedBounds);
+      } else {
+        document.getElementById("output").innerHTML +=
+          `Route to ${destName} error: ${status}\n\n`;
+      }
+    });
+  }
+</script>
+
+<script async defer
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0e_-EFJUTHB8OZcPC_xvzktLGsnMPA5g&callback=initMap">
+</script>
+
+</body>
+</html>

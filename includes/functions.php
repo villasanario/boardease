@@ -9,6 +9,16 @@ function fetch_filtered_boarding_houses($conn, $filters = []) {
         $where .= " AND bh.bh_name LIKE '%$search%'";
     }
 
+    $join_room_avail_check = false;
+    if (!empty($filters['room_available'])) {
+        // Only include boarding houses that have at least one available room
+        $where .= " AND EXISTS (
+            SELECT 1 FROM rooms r 
+            WHERE r.bh_id = bh.bh_id 
+            AND r.room_availability = 'available'
+        )";
+    }
+
     // 🧩 Amenities
     $amenities = ['wifi', 'water', 'washing_machine', 'electricity', 'aircon', 'fan', 'stove'];
     foreach ($amenities as $a) {

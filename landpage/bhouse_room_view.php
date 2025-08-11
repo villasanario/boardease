@@ -54,7 +54,7 @@ while ($imgRow = $otherResult->fetch_assoc()) {
 }
 $otherStmt->close();
 
-include("../assets/web_header.php");
+include("../includes/web_header.php");
 ?>
 
 <?php
